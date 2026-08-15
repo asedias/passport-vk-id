@@ -2,7 +2,7 @@ import {Strategy as BaseStrategy, Profile as PassportProfile} from 'passport';
 import * as oauth2 from "passport-oauth2";
 import { Request } from "express";
 
-type VKIDProvider = "vkid" | "ok_ru" | "mail_ru";
+type VKIDProvider = "vkid" | "ok_ru" | "mail_ru" | string;
 
 export interface VKIDProfile extends Omit<PassportProfile, 'emails' | 'username'> {
     id: string;
@@ -73,7 +73,7 @@ export interface _StrategyOptionsBase extends OAuth2StrategyOptionsWithoutRequir
     clientID: string;
     clientSecret: string;
     callbackURL: string;
-    scope?: VKIDScope[];
+    scope?: VKIDScope[] | string;
     provider?: VKIDProvider;
     lang_id?: VKIDLang;
     scheme?: "light" | "dark";
